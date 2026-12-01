@@ -3,6 +3,11 @@
   "defaultTools": [
     "+codemode"
   ],
-  "lastChangelogVersion": "1.1.0",
-  "hideThinkingBlock": true
+  "lastChangelogVersion": "1.7.0",
+  "hideThinkingBlock": true,
+  "packages": [
+    "ssh://git@github.com/masonh22/pi-permissions"
+  ],
+  "extensionChangelogVersions": {},
+  "extensions": []
 }
