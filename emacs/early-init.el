@@ -1,8 +1,5 @@
 ;; -*- lexical-binding: t; -*-
 
-;; Disable package.el for straight.el
-;; (setq package-enable-at-startup nil)
-
 (defun mason-avoid-initial-flash-of-light ()
   "Avoid flash of light when starting Emacs"
   (progn
@@ -12,6 +9,17 @@
     ))
 
 (mason-avoid-initial-flash-of-light)
+
+(setq use-package-expand-minimally t
+      use-package-always-ensure t
+      package-native-compile t
+      package-enable-at-startup nil ; handled in config-mason.el
+      package-archives '(("gnu-elpa" . "https://elpa.gnu.org/packages/")
+                         ("nongnu" . "https://elpa.nongnu.org/nongnu/")
+                         ("melpa" . "https://melpa.org/packages/"))
+      package-archive-priorities '(("gnu-elpa" . 3)
+                                   ("nongnu" . 2)
+                                   ("melpa" . 1)))
 
 ;; For MacOS: use a transparent titlebar
 (add-to-list 'default-frame-alist '(ns-transparent-titlebar . t))

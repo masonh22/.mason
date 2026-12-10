@@ -1,23 +1,9 @@
 ;; -*- lexical-binding: t; -*-
 (provide 'packages-mason)
 
-(use-package package
-  :ensure nil
-  :custom
-  (package-archives
-   '(("gnu-elpa" . "https://elpa.gnu.org/packages/")
-     ("nongnu" . "https://elpa.nongnu.org/nongnu/")
-     ("melpa" . "https://melpa.org/packages/")))
-  (package-archive-priorities
-   '(("gnu-elpa" . 3)
-     ("nongnu" . 2)
-     ("melpa" . 1))))
-
 (package-initialize)
-
-(use-package use-package-ensure
-  :custom
-  (use-package-always-ensure t))
+(unless package-archive-contents
+  (package-refresh-contents))
 
 (use-package doom-themes
   :init
