@@ -4,8 +4,9 @@
 ;; TODO a few things are slow here. I added "TODO slow" comments to them. They
 ;; can be addressed by #5 here: https://blog.d46.us/advanced-emacs-startup/
 
-;; disable splash screen
-(setq inhibit-splash-screen t)
+(setq inhibit-splash-screen t
+      initial-major-mode 'org-mode
+      initial-scratch-message "#+title: Scratch buffer\n\n")
 
 ;; disable GUI graphical boxes
 (setopt use-dialog-box nil)
@@ -184,64 +185,6 @@
 
 ;; trusted content
 (add-to-list 'trusted-content "~/Projects/")
-
-;; *org* buffer
-(defcustom initial-org-message (purecopy "\
-#+title: Scratch buffer
-
-")
-  "The message to display in the initial '*org*' buffer"
-  :type 'string
-  :group 'startup)
-
-(defun persp-org-buffer (&optional name)
-  (let* ((current-name (persp-current-name))
-         (name (or name current-name))
-         (initial-persp (equal name persp-initial-frame-name)))
-    (concat "*org*" (unless initial-persp (format " (%s)" name)))))
-
-(defun create-org-buffer (&optional name)
-  "Create an return the '*org*' buffer."
-  (let ((org-buffer (get-buffer-create (persp-org-buffer name))))
-    (with-current-buffer org-buffer
-      (org-mode)
-      (insert initial-org-message)
-      (goto-char (point-max))
-      (set-buffer-modified-p nil))
-    org-buffer))
-
-(defun init-org-buffer ()
-  "Create the '*org*' buffer.
-
-This is intended to be called from 'after-make-frame-functions'."
-  (unless (get-buffer (persp-org-buffer))
-  (let ((org-buffer (create-org-buffer)))
-      (switch-to-buffer org-buffer))))
-
-(add-hook 'after-make-frame-functions 'init-org-buffer)
-
-(defun rename-org-buffer (name)
-  (let* ((old-org-name (persp-org-buffer))
-         (new-org-name (persp-org-buffer name))
-         (org-buffer (get-buffer old-org-name)))
-    (when org-buffer
-      (if (get-buffer new-org-name)
-          (persp-add-buffer new-org-name)
-        (with-current-buffer org-buffer
-          (rename-buffer new-org-name))))))
-
-(advice-add 'persp-rename :before 'rename-org-buffer)
-
-;; Also create the org buffer when using perspective
-(with-eval-after-load 'perspective
-  (defun persp-init-org-buffer ()
-    "Switch to the '*org*' buffer, creating it if it doesn't exist."
-    (let* ((name (persp-name (persp-curr)))
-           (org-name (persp-org-buffer name)))
-      (if (get-buffer org-name)
-          (persp-add-buffer org-name)
-        (switch-to-buffer (create-org-buffer name)))))
-  (add-hook 'persp-created-hook 'persp-init-org-buffer))
 
 (defun enable-superword-in-find-file ()
   "Enable superword-mode in the minibuffer for find-file.
