@@ -27,7 +27,8 @@
 (set-terminal-coding-system 'utf-8)
 
 ;; disable backup files
-(setq make-backup-files nil)
+(setq make-backup-files nil
+      create-lockfiles nil)
 
 ;; don't put custom-set-variables or custom-set-faces anywhere important
 (setq custom-file (make-temp-file "emacs-custom-"))
