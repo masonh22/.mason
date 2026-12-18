@@ -46,12 +46,28 @@ setup_emacs_early_init() {
     install_action 'ln -s' "$src" "$dst"
 }
 
+setup_emacs_lexical_binding() {
+    if ! command -v emacs >/dev/null 2>&1; then
+        return
+    fi
+
+    EMACS_HOME="$(get_emacs_home --create)"
+    ret=$?
+    if [ $ret != 0 ]; then
+        return $ret
+    fi
+
+    dst=${EMACS_HOME}/init.el
+    emacs --batch --eval "(with-current-buffer (find-file \"$dst\") (elisp-enable-lexical-binding nil) (save-buffer))"
+}
+
 setup_gitconfig
 
 install_copies
 install_symlinks
 
 add_to_emacs setup-mason
+setup_emacs_lexical_binding
 setup_emacs_early_init
 
 add_to_rc .bashrc 'MASON_HOME'
